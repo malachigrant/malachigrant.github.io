@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homemade Eggnog</title>
+<style>
+  :root {
+    --ink: #3a2417;
+    --cream: #fff8ec;
+    --gold: #d4952b;
+    --gold-bright: #f3b942;
+    --burgundy: #7c2d3e;
+    --pine: #1e4d3b;
+    --line: #eeddc0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    line-height: 1.6;
+    background:
+      radial-gradient(1200px 500px at 50% -100px, rgba(212, 149, 43, 0.25), transparent 70%),
+      radial-gradient(900px 600px at 110% 30%, rgba(124, 45, 62, 0.10), transparent 65%),
+      radial-gradient(900px 600px at -10% 80%, rgba(30, 77, 59, 0.10), transparent 65%),
+      var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* floating sparkles */
+  .sparkle {
+    position: fixed;
+    font-size: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    animation: drift 9s linear infinite;
+    z-index: 0;
+  }
+  .sparkle:nth-child(1) { left: 8%;  animation-delay: 0s;   animation-duration: 9s; }
+  .sparkle:nth-child(2) { left: 22%; animation-delay: 1.8s; animation-duration: 12s; font-size: 0.8rem; }
+  .sparkle:nth-child(3) { left: 48%; animation-delay: 3.4s; animation-duration: 10s; font-size: 1.2rem; }
+  .sparkle:nth-child(4) { left: 68%; animation-delay: 5.1s; animation-duration: 13s; font-size: 0.9rem; }
+  .sparkle:nth-child(5) { left: 88%; animation-delay: 6.6s; animation-duration: 11s; font-size: 1.1rem; }
+  @keyframes drift {
+    0%   { transform: translateY(-10vh) translateX(0) rotate(0deg);    opacity: 0; }
+    10%  { opacity: 0.7; }
+    25%  { transform: translateY(22vh)  translateX(-18px) rotate(90deg);  opacity: 0.6; }
+    50%  { transform: translateY(50vh)  translateX(16px)  rotate(200deg); opacity: 0.5; }
+    75%  { transform: translateY(78vh)  translateX(-14px) rotate(290deg); opacity: 0.6; }
+    100% { transform: translateY(105vh) translateX(10px)  rotate(380deg); opacity: 0; }
+  }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- header ---- */
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.9s ease both;
+  }
+  .garnish {
+    font-size: 1.6rem;
+    display: inline-block;
+    animation: bob 3s ease-in-out infinite;
+  }
+  h1 {
+    font-size: 2.6rem;
+    margin: 0.3rem 0 0.6rem;
+    letter-spacing: 0.02em;
+    background: linear-gradient(100deg, var(--burgundy) 20%, var(--gold) 45%, var(--burgundy) 70%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 0; }
+    50%      { background-position: 110% 0; }
+  }
+  .tagline {
+    font-style: italic;
+    color: #8a6f4d;
+    margin: 0 auto;
+    max-width: 30rem;
+  }
+
+  /* ---- meta bar ---- */
+  .meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem auto 0;
+    padding: 0.9rem 1.5rem;
+    max-width: 30rem;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(212, 149, 43, 0.15);
+    font-size: 0.95rem;
+    animation: fadeUp 0.9s 0.15s ease both;
+  }
+  .meta span { transition: transform 0.25s ease; }
+  .meta span:hover { transform: translateY(-3px); }
+  .meta span strong {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  /* ---- section headings ---- */
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pine);
+    margin: 2.5rem 0 1rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 2px;
+    transform-origin: left;
+    animation: grow 1.2s 0.3s ease both;
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* ---- ingredients ---- */
+  ul.ingredients {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.ingredients li {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px dotted var(--line);
+    border-radius: 8px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+    transition: background 0.25s ease, transform 0.25s ease, padding-left 0.25s ease;
+  }
+  ul.ingredients li::before {
+    content: "✦";
+    color: var(--gold);
+    margin-right: 0.7rem;
+    font-size: 0.85rem;
+  }
+  ul.ingredients li:hover {
+    background: rgba(212, 149, 43, 0.10);
+    transform: translateX(6px);
+    padding-left: 1rem;
+  }
+  ul.ingredients li:nth-child(1) { animation-delay: 0.20s; }
+  ul.ingredients li:nth-child(2) { animation-delay: 0.28s; }
+  ul.ingredients li:nth-child(3) { animation-delay: 0.36s; }
+  ul.ingredients li:nth-child(4) { animation-delay: 0.44s; }
+  ul.ingredients li:nth-child(5) { animation-delay: 0.52s; }
+  ul.ingredients li:nth-child(6) { animation-delay: 0.60s; }
+  ul.ingredients li:nth-child(7) { animation-delay: 0.68s; }
+  ul.ingredients li:nth-child(8) { animation-delay: 0.76s; }
+  ul.ingredients li:nth-child(9) { animation-delay: 0.84s; }
+
+  /* ---- instructions ---- */
+  ol.instructions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+  }
+  ol.instructions li {
+    counter-increment: step;
+    position: relative;
+    padding: 0.9rem 1rem 0.9rem 3.4rem;
+    margin-bottom: 0.8rem;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(58, 36, 23, 0.06);
+    opacity: 0;
+    animation: fadeUp 0.55s ease forwards;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  ol.instructions li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 149, 43, 0.22);
+    border-color: var(--gold);
+  }
+  ol.instructions li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.9rem;
+    height: 1.9rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color: #fff8ec;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(212, 149, 43, 0.4);
+    transition: transform 0.3s ease;
+  }
+  ol.instructions li:hover::before { transform: translateY(-50%) scale(1.15) rotate(8deg); }
+  ol.instructions li:nth-child(1)  { animation-delay: 0.30s; }
+  ol.instructions li:nth-child(2)  { animation-delay: 0.40s; }
+  ol.instructions li:nth-child(3)  { animation-delay: 0.50s; }
+  ol.instructions li:nth-child(4)  { animation-delay: 0.60s; }
+  ol.instructions li:nth-child(5)  { animation-delay: 0.70s; }
+  ol.instructions li:nth-child(6)  { animation-delay: 0.80s; }
+  ol.instructions li:nth-child(7)  { animation-delay: 0.90s; }
+  ol.instructions li:nth-child(8)  { animation-delay: 1.00s; }
+  ol.instructions li:nth-child(9)  { animation-delay: 1.10s; }
+  ol.instructions li:nth-child(10) { animation-delay: 1.20s; }
+
+  /* ---- note ---- */
+  .note {
+    background: linear-gradient(120deg, #fbf0d8, #f7e6c4);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    margin-top: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 1.3s ease forwards;
+    transition: box-shadow 0.3s ease;
+  }
+  .note:hover { box-shadow: 0 6px 18px rgba(212, 149, 43, 0.25); }
+  .note strong { color: var(--burgundy); }
+
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #8a6f4d;
+    animation: fadeUp 0.8s 1.5s ease both;
+  }
+
+  /* ---- shared keyframes ---- */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%      { transform: translateY(-6px) rotate(4deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    ul.ingredients li, ol.instructions li, .note { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <span class="sparkle">✦</span>
+  <span class="sparkle">❆</span>
+  <span class="sparkle">✦</span>
+  <span class="sparkle">❅</span>
+  <span class="sparkle">✧</span>
+
+  <main>
+    <header>
+      <span class="garnish">🥚🥛✨</span>
+      <h1>Homemade Eggnog</h1>
+      <p class="tagline">Thick and creamy with the perfect mild flavor and a hint of nutmeg. You&rsquo;ll never buy store-bought eggnog again!</p>
+      <div class="meta">
+        <span><strong>Prep</strong>15 min</span>
+        <span><strong>Cook</strong>10 min</span>
+        <span><strong>Total</strong>25 min</span>
+        <span><strong>Serves</strong>6</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Ingredients</h2>
+      <ul class="ingredients">
+        <li>6 large egg yolks</li>
+        <li>&frac12; cup granulated sugar</li>
+        <li>1 cup heavy whipping cream</li>
+        <li>2 cups milk</li>
+        <li>&frac12; teaspoon ground nutmeg</li>
+        <li>Pinch of salt</li>
+        <li>&frac14; teaspoon vanilla extract</li>
+        <li>Ground cinnamon (for topping)</li>
+        <li>Alcohol (optional, see note)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Instructions</h2>
+      <ol class="instructions">
+        <li>Whisk the egg yolks and sugar together in a medium bowl until light and creamy.</li>
+        <li>In a saucepan over medium-high heat, combine the cream, milk, nutmeg and salt. Stir often until the mixture reaches a bare simmer.</li>
+        <li>Add a big spoonful of the hot milk to the egg mixture, whisking vigorously. Repeat, adding a big spoonful at a time, to temper the eggs.</li>
+        <li>Once most of the hot milk has been added to the eggs, pour the mixture back into the saucepan on the stove.</li>
+        <li>Whisk constantly for a minute or so, until the mixture is just slightly thickened (or until it reaches about 160&deg;F on a thermometer). It will thicken more as it cools.</li>
+        <li>Remove from heat and stir in the vanilla, and alcohol, if using.</li>
+        <li>Pour the eggnog through a fine mesh strainer into a pitcher or other container and cover with plastic wrap.</li>
+        <li>Refrigerate until chilled. It will thicken as it cools. For a thinner, completely smooth consistency, blend the mixture with 1 or 2 tablespoons of milk until smooth.</li>
+        <li>Serve with a sprinkle of cinnamon or nutmeg, and fresh whipped cream, if desired.</li>
+        <li>Store homemade eggnog in the fridge for up to one week.</li>
+      </ol>
+      <div class="note">
+        <strong>Note:</strong> Alcohol is optional &mdash; add it along with the vanilla after removing the custard from the heat.
+      </div>
+    </section>
+
+    <footer>
+      Recipe from <em>Tastes Better From Scratch</em> by Lauren Allen.
+    </footer>
+  </main>
+</body>
+</html>
