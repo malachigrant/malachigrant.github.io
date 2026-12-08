@@ -30,29 +30,6 @@
     overflow-x: hidden;
   }
 
-  /* floating sparkles */
-  .sparkle {
-    position: fixed;
-    font-size: 1rem;
-    opacity: 0;
-    pointer-events: none;
-    animation: drift 9s linear infinite;
-    z-index: 0;
-  }
-  .sparkle:nth-child(1) { left: 8%;  animation-delay: 0s;   animation-duration: 9s; }
-  .sparkle:nth-child(2) { left: 22%; animation-delay: 1.8s; animation-duration: 12s; font-size: 0.8rem; }
-  .sparkle:nth-child(3) { left: 48%; animation-delay: 3.4s; animation-duration: 10s; font-size: 1.2rem; }
-  .sparkle:nth-child(4) { left: 68%; animation-delay: 5.1s; animation-duration: 13s; font-size: 0.9rem; }
-  .sparkle:nth-child(5) { left: 88%; animation-delay: 6.6s; animation-duration: 11s; font-size: 1.1rem; }
-  @keyframes drift {
-    0%   { transform: translateY(-10vh) translateX(0) rotate(0deg);    opacity: 0; }
-    10%  { opacity: 0.7; }
-    25%  { transform: translateY(22vh)  translateX(-18px) rotate(90deg);  opacity: 0.6; }
-    50%  { transform: translateY(50vh)  translateX(16px)  rotate(200deg); opacity: 0.5; }
-    75%  { transform: translateY(78vh)  translateX(-14px) rotate(290deg); opacity: 0.6; }
-    100% { transform: translateY(105vh) translateX(10px)  rotate(380deg); opacity: 0; }
-  }
-
   main {
     max-width: 680px;
     margin: 0 auto;
@@ -279,12 +256,6 @@
 </style>
 </head>
 <body>
-  <span class="sparkle">✦</span>
-  <span class="sparkle">❆</span>
-  <span class="sparkle">✦</span>
-  <span class="sparkle">❅</span>
-  <span class="sparkle">✧</span>
-
   <main>
     <header>
       <span class="garnish">🥚🥛✨</span>
