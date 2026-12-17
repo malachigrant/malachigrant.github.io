@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Chocolate Chip Cookies — Double Batch (White Chocolate + Espresso)</title>
+<style>
+  :root {
+    --ink: #2b1d16;
+    --cocoa: #4e342e;
+    --choc: #3e2723;
+    --cream: #fdf8f3;
+    --pink: #ce7c77;
+    --pink-dark: #a56561;
+    --gold: #be986b;
+    --teal: #4e7675;
+    --white-choc: #f5e6c8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; position: relative; z-index: 1; }
+
+  /* ---------- Animated hero ---------- */
+  header {
+    background: linear-gradient(-45deg, #2b1d16, #4e342e, #3e2723, #5d4037, #3e2723);
+    background-size: 300% 300%;
+    animation: gradientFlow 12s ease infinite;
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .float-choc {
+    position: absolute;
+    top: 100%; /* start just below the hero */
+    font-size: 1.6rem;
+    opacity: 0.18;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(20px) rotate(0deg); }
+    to { transform: translateY(-600px) rotate(200deg); }
+  }
+  header .kicker {
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.72rem;
+    color: var(--gold);
+    margin-bottom: 14px;
+    animation: fadeSlideDown 0.8s ease both;
+  }
+  header h1 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+    background: linear-gradient(90deg, #fff, #f5e6c8, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite, fadeSlideDown 0.8s ease 0.1s both;
+  }
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  header .sub {
+    margin-top: 14px;
+    font-style: italic;
+    color: #e8dcd2;
+    max-width: 560px;
+    margin-left: auto; margin-right: auto;
+    animation: fadeSlideDown 0.8s ease 0.25s both;
+  }
+
+  /* ---------- Meta stats ---------- */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: #e8ddd3;
+    border: 1px solid #e8ddd3;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: -30px auto 40px;
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 30px rgba(62,39,35,0.18);
+    animation: fadeSlideUp 0.8s ease 0.4s both;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .meta div { background: #fff; padding: 16px 10px; text-align: center; transition: background 0.25s ease; }
+  .meta div:hover { background: #fdf3e6; }
+  .meta .label {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: #9a8577;
+  }
+  .meta .value { font-size: 1.05rem; font-weight: 700; color: var(--cocoa); margin-top: 4px; }
+
+  h2 {
+    font-size: 1.5rem;
+    color: var(--choc);
+    margin: 44px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, var(--gold), var(--pink), transparent) 1;
+  }
+
+  /* ---------- Ingredients ---------- */
+  ul.ingredients { list-style: none; }
+  ul.ingredients li {
+    padding: 10px 12px 10px 40px;
+    border-bottom: 1px dashed #e6d9cc;
+    position: relative;
+    font-size: 1.02rem;
+    transition: transform 0.2s ease, background 0.2s ease, border-radius 0.2s ease;
+    border-radius: 8px;
+  }
+  ul.ingredients li:hover {
+    transform: translateX(6px);
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(62,39,35,0.08);
+    border-bottom-color: transparent;
+  }
+  ul.ingredients li::before {
+    content: "🍫";
+    position: absolute; left: 10px; top: 10px; font-size: 0.9rem;
+    transition: transform 0.25s ease;
+  }
+  ul.ingredients li:hover::before { transform: rotate(-12deg) scale(1.25); }
+  ul.ingredients li.white::before { content: "🤍"; }
+  ul.ingredients li.espresso::before { content: "☕"; }
+  ul.ingredients li .hl {
+    background: linear-gradient(transparent 55%, #f8e7c9 55%);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  ul.ingredients li .new {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--pink), var(--gold));
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-left: 8px;
+    vertical-align: middle;
+    font-weight: 700;
+  }
+
+  /* ---------- Instructions ---------- */
+  ol.instructions { list-style: none; counter-reset: step; }
+  ol.instructions li {
+    counter-increment: step;
+    position: relative;
+    padding: 14px 14px 14px 58px;
+    margin-bottom: 12px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(62,39,35,0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  ol.instructions li:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 8px 24px rgba(62,39,35,0.14);
+  }
+  ol.instructions li::before {
+    content: counter(step);
+    position: absolute; left: 14px; top: 14px;
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--cocoa), var(--gold));
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  ol.instructions li.chill::before { background: linear-gradient(135deg, var(--teal), #7fb3b1); }
+
+  .tip {
+    background: linear-gradient(135deg, #f7efe3, #fdf8f3);
+    border: 1px solid #eddfcd;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .tip:hover { transform: scale(1.015); box-shadow: 0 6px 20px rgba(190,152,107,0.2); }
+  .tip strong { color: var(--gold); font-family: Arial, Helvetica, sans-serif; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1.5px; display: block; margin-bottom: 4px; }
+
+  /* ---------- Bottom: what changed + pills ---------- */
+  .changes {
+    margin-top: 50px;
+    padding: 26px 26px 22px;
+    background: linear-gradient(135deg, #fff, #fdf3e6);
+    border: 1px solid #eddfcd;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(62,39,35,0.08);
+  }
+  .changes h3 {
+    font-size: 1.15rem;
+    color: var(--pink-dark);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .changes h3::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), transparent);
+  }
+  .changes p { font-size: 0.95rem; }
+  .changes .pills { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--choc);
+    color: #fff;
+    animation: popIn 0.6s ease both;
+    transition: transform 0.2s ease;
+    cursor: default;
+  }
+  .pill:hover { transform: translateY(-3px) scale(1.06); }
+  .pill.swap { background: linear-gradient(90deg, #f5e6c8, #eed9a8); color: var(--choc); animation-delay: 0.15s; }
+  .pill.espresso { background: linear-gradient(90deg, var(--gold), #d4ad7d); animation-delay: 0.3s; }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    70% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e6d9cc;
+    font-size: 0.85rem;
+    color: #8a7466;
+    text-align: center;
+  }
+  footer a {
+    color: var(--cocoa);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gold);
+    transition: color 0.2s ease;
+  }
+  footer a:hover { color: var(--pink-dark); }
+
+  @media (max-width: 520px) {
+    header h1 { font-size: 1.6rem; }
+    .meta { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    header { background: var(--choc); -webkit-print-color-adjust: exact; animation: none; }
+    ol.instructions li { box-shadow: none; border: 1px solid #e6d9cc; }
+    .float-choc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hero">
+  <div class="kicker">Sally's Baking Addiction</div>
+  <h1>Double Chocolate Chip Cookies</h1>
+  <p class="sub">Soft-baked, thick &amp; chunky cookies — rich and fudge-like with chewy centers, slightly crisp edges, and oodles of melty chocolate chips in each glorious bite.</p>
+</header>
+
+<div class="meta">
+  <div><div class="label">Prep (incl. chill)</div><div class="value">3 hrs 15 min</div></div>
+  <div><div class="label">Bake</div><div class="value">12 min</div></div>
+  <div><div class="label">Total</div><div class="value">3 hrs 30 min</div></div>
+  <div><div class="label">Yield</div><div class="value">40–44 cookies</div></div>
+  <div><div class="label">Rating</div><div class="value">★ 4.8 / 5</div></div>
+</div>
+
+<div class="wrap">
+
+  <h2>Ingredients <small style="font-weight:400;color:#9a8577;">(doubled batch)</small></h2>
+  <ul class="ingredients">
+    <li><span class="hl">1 cup (226g)</span> unsalted butter, softened to room temperature</li>
+    <li><span class="hl">1 cup (200g)</span> granulated sugar</li>
+    <li><span class="hl">1 cup (200g)</span> packed light or dark brown sugar</li>
+    <li><span class="hl">2 large eggs</span>, at room temperature</li>
+    <li><span class="hl">2 teaspoons</span> pure vanilla extract</li>
+    <li><span class="hl">2 cups (250g)</span> all-purpose flour (spooned &amp; leveled)</li>
+    <li><span class="hl">1⅓ cups (110g)</span> natural unsweetened cocoa powder</li>
+    <li><span class="hl">2 teaspoons</span> baking soda</li>
+    <li><span class="hl">¼ teaspoon</span> salt</li>
+    <li class="espresso"><span class="hl">1 teaspoon</span> espresso powder <span class="new">Added</span></li>
+    <li><span class="hl">2 Tablespoons (30ml)</span> milk (any kind, dairy or non)</li>
+    <li><span class="hl">1½ cups (270g)</span> semi-sweet chocolate chips <em style="color:#8a7466;">(swapped down from 2½ cups)</em>, plus a few more for optional topping*</li>
+    <li class="white"><span class="hl">1 cup (180g)</span> white chocolate chips <span class="new">Swap</span></li>
+  </ul>
+  <p style="font-size:0.85rem;color:#8a7466;margin-top:10px;">*Chip weights are approximate (about 180g per cup). Use good quality chips — they're the star of this cookie.</p>
+
+  <h2>Instructions</h2>
+  <ol class="instructions">
+    <li class="chill">This cookie dough requires at least 3 hours of chilling, but it's best chilled overnight. The colder the dough, the thicker the cookies.</li>
+    <li>In a large bowl using a hand-held or stand mixer fitted with a paddle attachment, beat the butter, granulated sugar, and brown sugar together on medium-high speed until fluffy and light in color, about 3 minutes. Add the eggs and vanilla extract, and beat on high speed until combined. Scrape down the sides and bottom of the bowl as needed.</li>
+    <li>In a separate bowl, whisk the flour, cocoa powder, baking soda, salt, <strong>and espresso powder</strong> together until combined. With the mixer running on low speed, slowly pour the dry ingredients into the wet. Beat on low until combined — the dough will be quite thick. Switch to high speed and beat in the milk, then the <strong>semi-sweet and white chocolate chips</strong>. The dough will be sticky and tacky. Cover tightly and chill in the refrigerator for at least 3 hours and up to 3 days. Chilling is mandatory for this sticky cookie dough.</li>
+    <li>Remove the dough from the refrigerator and let it sit at room temperature for 10 minutes. If it chilled longer than 3 hours, let it sit for about 20 minutes. This makes the chilled dough easier to scoop and roll.</li>
+    <li>Preheat oven to <strong>350°F (177°C)</strong>. Line large baking sheets with parchment paper or silicone baking mats. Set aside. With a double batch, plan on baking in batches of 2–3 cookies per sheet.</li>
+    <li>Scoop and roll dough — a heaping 1.5 Tablespoons (about 35–40g) in size — into balls. To ensure a thicker cookie, make the balls taller than they are wide (almost like a cylinder). Arrange 2–3 inches apart on the baking sheets. The dough is sticky, so wipe your hands clean after every few balls.</li>
+    <li>Bake for <strong>11–12 minutes</strong> or until the edges appear set and the centers still look soft.</li>
+    <li>Cool cookies for 5 minutes on the baking sheet. During this time, press a few more chocolate chips into the tops of the warm cookies (optional, only for looks). Transfer to a cooling rack to cool completely. The cookies will slightly deflate as they cool.</li>
+    <li>Cover leftover cookies tightly and store at room temperature for up to 1 week. The chilled dough also freezes well — bake from frozen, adding a minute or two.</li>
+  </ol>
+
+  <div class="tip">
+    <strong>Baker's Tip</strong>
+    If the cookies aren't really spreading by minute 9, remove them from the oven and lightly bang the baking sheet on the counter 2–3 times. This helps initiate that spread, then return them to the oven to continue baking.
+  </div>
+
+  <div class="tip">
+    <strong>Why Espresso Powder?</strong>
+    Espresso powder doesn't make the cookies taste like coffee — it deepens and intensifies the chocolate flavor in both the cocoa and the chips. Whisking it into the dry ingredients keeps it evenly distributed. The white chocolate chips balance the dark dough with pockets of sweet, creamy contrast.
+  </div>
+
+  <div class="changes">
+    <h3>✨ What Changed From the Original</h3>
+    <p>All ingredient amounts are <strong>doubled</strong>; <strong>1 cup of the semi-sweet chocolate chips is swapped for white chocolate chips</strong> (giving 1½ cups semi-sweet + 1 cup white); and <strong>1 tsp espresso powder</strong> is whisked into the dry ingredients for a deeper chocolate flavor. Want a stronger espresso note in the double batch? Bump it to 2 tsp.</p>
+    <div class="pills">
+      <span class="pill">×2 Double Batch</span>
+      <span class="pill swap">+ White Chocolate</span>
+      <span class="pill espresso">+ Espresso Powder</span>
+    </div>
+  </div>
+
+  <footer>
+    Adapted from <em>Favorite Double Chocolate Chip Cookies Recipe</em> by Sally McKenney,<br>
+    <a href="https://sallysbakingaddiction.com/double-chocolate-chip-cookies-recipe/">sallysbakingaddiction.com</a> &middot; doubled batch with white chocolate &amp; espresso powder
+  </footer>
+
+</div>
+
+<script>
+  // Floating chocolate chips in the hero background
+  (function () {
+    const hero = document.getElementById('hero');
+    const emojis = ['🍫', '🍪', '☕', '🤍', '🍫', '🍪'];
+    for (let i = 0; i < 10; i++) {
+      const span = document.createElement('span');
+      span.className = 'float-choc';
+      span.textContent = emojis[i % emojis.length];
+      span.style.left = (5 + i * 9.5) + '%';
+      span.style.animationDuration = (9 + Math.random() * 10) + 's';
+      span.style.animationDelay = (-Math.random() * 12) + 's';
+      span.style.fontSize = (1.1 + Math.random() * 1.2) + 'rem';
+      hero.appendChild(span);
+    }
+  })();
+</script>
+
+</body>
+</html>
